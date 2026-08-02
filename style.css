@@ -1,0 +1,269 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    text-align: center;
+
+    background-image:
+        linear-gradient(
+            rgba(10, 20, 25, 0.75),
+            rgba(10, 20, 25, 0.9)
+        ),
+        url("tic-tac-toe-3.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    font-family: Arial, sans-serif;
+}
+
+/* Main heading */
+h1 {
+    color: white;
+
+    font-size: 4rem;
+
+    padding-top: 25px;
+
+    letter-spacing: 4px;
+
+    text-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* Game container */
+.container {
+    height: 70vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+/* 3 × 3 game board */
+.game {
+    height: 60vmin;
+
+    width: 60vmin;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    grid-template-rows: repeat(3, 1fr);
+
+    gap: 1.5vmin;
+
+    padding: 2vmin;
+
+    border-radius: 2rem;
+
+    background: rgba(20, 25, 30, 0.65);
+
+    border: 2px solid rgba(255, 255, 255, 0.15);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.7);
+
+    backdrop-filter: blur(8px);
+}
+
+/* Game boxes */
+.box {
+    height: 100%;
+
+    width: 100%;
+
+    border-radius: 1.3rem;
+
+    border: 2px solid rgba(255, 255, 255, 0.15);
+
+    background:
+        linear-gradient(
+            145deg,
+            #3b444d,
+            #171c22
+        );
+
+    font-size: 8vmin;
+
+    font-weight: bold;
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.6),
+        inset 0 1px 2px rgba(255, 255, 255, 0.12);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+/* Box hover effect */
+.box:hover:not(:disabled) {
+    transform: translateY(-5px) scale(1.03);
+
+    background:
+        linear-gradient(
+            145deg,
+            #4a5661,
+            #20262d
+        );
+
+    border-color: #f4b942;
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.75),
+        0 0 15px rgba(244, 185, 66, 0.35);
+}
+
+/* Box click effect */
+.box:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+/* Filled box */
+.box:disabled {
+    cursor: default;
+
+    opacity: 0.95;
+}
+
+/* Reset and New Game buttons */
+#reset-btn,
+#new-btn {
+    margin: 10px;
+
+    padding: 0.9rem 1.8rem;
+
+    border: none;
+
+    border-radius: 1rem;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f4b942,
+            #d98b20
+        );
+
+    color: #181818;
+
+    font-size: 1.2rem;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 18px rgba(0, 0, 0, 0.5);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Reset and New Game hover */
+#reset-btn:hover,
+#new-btn:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.65);
+}
+
+/* Button click effect */
+#reset-btn:active,
+#new-btn:active {
+    transform: scale(0.95);
+}
+
+/* Winner message */
+#msg {
+    color: white;
+
+    font-size: 7vmin;
+
+    font-weight: bold;
+
+    text-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.8);
+}
+
+/* Winner screen */
+.msg-container {
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-direction: column;
+
+    gap: 3rem;
+
+    background:
+        linear-gradient(
+            rgba(5, 15, 20, 0.9),
+            rgba(5, 15, 20, 0.97)
+        );
+}
+
+/* Hide winner screen */
+.hide {
+    display: none;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 2.5rem;
+
+        padding-top: 20px;
+    }
+
+    .container {
+        height: 70vh;
+    }
+
+    .game {
+        height: 85vmin;
+
+        width: 85vmin;
+
+        gap: 2vmin;
+
+        padding: 2vmin;
+
+        border-radius: 1.5rem;
+    }
+
+    .box {
+        font-size: 12vmin;
+
+        border-radius: 1rem;
+    }
+
+    #reset-btn,
+    #new-btn {
+        font-size: 1rem;
+
+        padding: 0.8rem 1.4rem;
+    }
+}
